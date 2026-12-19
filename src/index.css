@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-eth-dark text-white antialiased;
+  }
+  * {
+    @apply border-eth-border;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-eth-card border border-eth-border rounded-xl p-6;
+  }
+  .btn-primary {
+    @apply bg-eth-blue hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-eth-card hover:bg-gray-700 text-white font-medium px-4 py-2 rounded-lg border border-eth-border transition-colors;
+  }
+  .btn-danger {
+    @apply bg-eth-red hover:bg-red-600 text-white font-semibold px-4 py-2 rounded-lg transition-colors;
+  }
+  .input-field {
+    @apply w-full bg-eth-dark border border-eth-border rounded-lg px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-eth-blue transition-colors;
+  }
+  .label {
+    @apply block text-sm font-medium text-gray-400 mb-1;
+  }
+  .badge-green {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-900 text-eth-green;
+  }
+  .badge-yellow {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-900 text-eth-yellow;
+  }
+  .badge-red {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-900 text-eth-red;
+  }
+  .mono {
+    @apply font-mono text-sm break-all;
+  }
+}
