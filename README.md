@@ -111,6 +111,86 @@ Fontes: `Inter` (sans) e `JetBrains Mono` (mono, para endereços e chaves).
 
 ---
 
+## Como Usar o App
+
+### 🔑 Criar Nova Carteira (`/`)
+
+1. Clique em **Gerar Nova Carteira** — a carteira é criada inteiramente no navegador
+2. Copie e guarde em local seguro:
+   - **Endereço público** — pode compartilhar livremente para receber ETH
+   - **Chave privada** — clique no ícone 👁️ para revelar; nunca compartilhe
+   - **Frase mnemônica** — 12 palavras exibidas em grid; anote em papel
+3. Para gerar um arquivo Keystore (UTC/JSON):
+   - Digite uma senha com no mínimo 8 caracteres
+   - Clique em **Gerar** e depois **Baixar Keystore JSON**
+   - Guarde o arquivo offline — ele é a forma mais segura de backup
+
+---
+
+### 🔓 Acessar Carteira Existente (`/acessar`)
+
+Escolha um dos três métodos de importação:
+
+| Método | Como usar |
+|---|---|
+| **Chave Privada** | Cole a chave privada (64 hex, com ou sem `0x`) |
+| **Frase Mnemônica** | Cole as 12 ou 24 palavras separadas por espaço |
+| **Keystore JSON** | Selecione o arquivo `.json` e informe a senha |
+
+Clique em **Desbloquear Carteira**. O endereço derivado será exibido. A chave fica apenas na memória do navegador — feche a aba ao terminar.
+
+---
+
+### 📤 Enviar ETH (`/enviar`)
+
+1. Selecione a **rede** (Mainnet, Sepolia ou Polygon)
+2. Cole sua **chave privada**
+3. Informe o **endereço destinatário** — validação em tempo real (verde = válido)
+4. Informe o **valor em ETH** e o **Gas Price em Gwei**
+5. Confira o resumo da transação (destinatário, valor, taxa estimada)
+6. Clique em **Assinar e Enviar** — o hash da transação é exibido após o envio
+
+---
+
+### 📜 Smart Contracts (`/contrato`)
+
+A página tem três abas:
+
+**🔍 Analisar ABI**
+1. Cole a ABI do contrato em JSON (ou clique em **Carregar exemplo** para ver um modelo)
+2. Clique em **Analisar ABI**
+3. Cada função é exibida com tipo (`view`, `nonpayable`, `payable`, `event`), parâmetros de entrada/saída e descrições em PT-BR
+
+**⚡ Interagir**
+1. Selecione a rede e informe o endereço do contrato
+2. Cole a ABI e clique em **Carregar funções da ABI**
+3. Para funções de **leitura** (`view`/`pure`): preencha os parâmetros e clique em **Consultar** — não gasta gas
+4. Para funções de **escrita** (`nonpayable`/`payable`): informe também a chave privada e clique em **Executar** — envia uma transação
+5. Funções `payable` exibem um campo extra para informar o valor ETH a enviar
+
+**📚 Guia educativo**
+Explica o que são smart contracts, ABI, tipos de funções e o ciclo de vida de uma transação — sem precisar de conhecimento prévio.
+
+---
+
+### ✈️ Transação Offline / Air-Gap (`/offline`)
+
+Fluxo em duas etapas para assinar transações sem expor a chave privada a um dispositivo conectado:
+
+**Etapa 1 — Assinar (pode ser feito offline)**
+1. Informe a chave privada, Chain ID, Nonce, endereço destinatário, valor, Gas Price e Gas Limit
+2. Clique em **Assinar Transação** — gera o hex da transação assinada
+3. Copie o hex ou clique em **Ir para Transmissão**
+
+**Etapa 2 — Transmitir (requer internet)**
+1. Informe a URL do RPC da rede (ex: `https://rpc.sepolia.org`)
+2. Cole o hex da transação assinada
+3. Clique em **Transmitir para a Rede** — o hash da transação é exibido após o envio
+
+> O nonce correto pode ser consultado em [Etherscan](https://etherscan.io) no campo "Nonce" da última transação da carteira + 1.
+
+---
+
 ## Como Desenvolver
 
 ```bash
