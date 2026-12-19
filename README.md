@@ -145,7 +145,11 @@ Clique em **Desbloquear Carteira**. O endereço derivado será exibido. A chave 
 
 1. Selecione a **rede** (Mainnet, Sepolia ou Polygon)
 2. Cole sua **chave privada**
-3. Informe o **endereço destinatário** — validação em tempo real (verde = válido)
+3. Informe o **endereço destinatário** — deve ser um endereço Ethereum válido: 42 caracteres começando com `0x` seguido de 40 caracteres hexadecimais (`0-9`, `a-f`). O campo muda para verde conforme você digita quando o endereço é válido, ou vermelho com a mensagem "Endereço inválido" caso contrário.
+   - ✅ Válido: `0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045`
+   - ✅ Válido: `0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B`
+   - ❌ Inválido: `d8dA6BF26964aF9D7eEd9e03E53415D37aA96045` (sem `0x`)
+   - ❌ Inválido: `0x1234` (curto demais)
 4. Informe o **valor em ETH** e o **Gas Price em Gwei**
 5. Confira o resumo da transação (destinatário, valor, taxa estimada)
 6. Clique em **Assinar e Enviar** — o hash da transação é exibido após o envio
